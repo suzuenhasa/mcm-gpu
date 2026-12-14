@@ -12,7 +12,6 @@
 ![mcm-gpu Benchmark](results/mcm_gpu_benchmark.png)
 
 ## Why This Exists
-**World Community Grid — *Mapping Cancer Markers* (MCM1)** (Jurisica Lab, Krembil Research Institute) is one of the largest biomedical volunteer computing projects still running **100% on CPU** — searching across millions to billions of fixed-size $k$-gene cancer biomarker combinations via Leave-One-Out Cross-Validation (LOOCV) $K$-Nearest Neighbors ($K$-NN) classification and gene-inclusion enrichment.
 
 `mcm-gpu` accelerates the exact LOOCV $K$-NN combinatorial biomarker search on a single desktop GPU with zero external dependencies (0 compiler warnings):
 - **1 CUDA Block (`128` threads) = 1 complete $k$-gene biomarker signature:** Thread $i$ owns query patient $i$'s expression vector `my_x[0..k-1]` and top-$K$ ($K=5$) nearest-neighbor heap **100% in FP32 registers** (zero local-memory spills).
